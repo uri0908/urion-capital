@@ -1,0 +1,73 @@
+name: Robot – orders & prices
+
+# Cron של GitHub הוא UTC ולפעמים מתעכב. מריצים בכמה שעות אפשריות (שעון קיץ/חורף + גיבוי לעיכוב),
+# והסקריפט בודק בעצמו את השעה בניו יורק ומבצע כל שלב רק פעם אחת ביום מסחר.
+#   פתיחה 09:35 NY = 13:35 UTC (קיץ) / 14:35 UTC (חורף) · גיבוי 15:35
+#   סגירה 16:05 NY = 20:05 UTC (קיץ) / 21:05 UTC (חורף) · גיבוי 22:05, 23:35
+on:
+  schedule:
+    - cron: "35 13 * * 1-5"
+    - cron: "35 14 * * 1-5"
+    - cron: "35 15 * * 1-5"
+    - cron: "5 20 * * 1-5"
+    - cron: "5 21 * * 1-5"
+    - cron: "5 22 * * 1-5"
+    - cron: "35 23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto / open / close"
+        default: "auto"
+      force:
+        description: "true = להתעלם מהשעה ומ'כבר בוצע היום' (הרצה ידנית)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot/requirements.txt
+
+      - run: pip install -r robot/requirements.txt
+
+      - name: Run robot
+        id: robot
+        continue-on-error: true
+        run: |
+          ARGS="--mode ${{ github.event.inputs.mode || 'auto' }}"
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python robot/robot.py $ARGS
+
+      - name: Commit data (also on error – the error is logged in data/status.json)
+        if: always()
+        run: |
+          git config user.name "urion-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "robot: $(TZ=America/New_York date '+%Y-%m-%d %H:%M ET')"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Fail visibly if the robot reported an error
+        if: steps.robot.outcome == 'failure'
+        run: |
+          echo "The robot logged an error – see data/status.json. It will retry on the next run."
+          exit 1

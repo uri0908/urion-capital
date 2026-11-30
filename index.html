@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URION Capital – תיק השקעות</title>
+<meta name="description" content="URION Capital – תיק השקעות דמו (כסף מדומה). Young Vision. Timeless Ambition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23d9c38f'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+</head>
+<body data-page="home">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>URION CAPITAL</b><span>Young Vision. Timeless Ambition</span></a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="index.html" data-page="home">ראשי</a>
+      <a href="index.html#portfolio">התיק</a>
+      <a href="index.html#trades">עסקאות</a>
+      <a href="documents.html" data-page="docs">מסמכים</a>
+      <a href="team.html" data-page="team">הצוות</a>
+      <a href="about.html" data-page="about">על הקרן</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>URION Capital</h1>
+      <p class="motto">Young Vision. Timeless Ambition</p>
+      <p class="lead">קרן השקעות דמו שמנוהלת על ידי מנהל תיק אנושי וצוות של סוכני מחקר: מחקר פונדמנטלי, צוות אדום, ניתוח טכני ובקרה יומית. כל החלטה – של מנהל התיק.</p>
+      <span class="demo-pill">תיק דמו · כסף מדומה · לא ייעוץ השקעות</span>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi primary"><div class="label">שווי התיק</div><div class="value" id="k-value">—</div><div class="sub">הון התחלתי <span class="num">$100,000</span></div></div>
+      <div class="kpi"><div class="label">תשואה מההתחלה</div><div class="value" id="k-total">—</div><div class="sub" id="k-total-sub"></div></div>
+      <div class="kpi"><div class="label">שינוי יומי</div><div class="value" id="k-day">—</div><div class="sub" id="k-day-sub"></div></div>
+      <div class="kpi"><div class="label">מזומן</div><div class="value" id="k-cash">—</div><div class="sub" id="k-cash-sub"></div></div>
+      <div class="kpi"><div class="label">עדכון אחרון</div><div class="value" style="font-size:16px" id="k-updated">—</div><div class="sub num" id="k-updated-sub"></div></div>
+    </div>
+
+    <section class="block card" id="performance">
+      <h2 class="section-title">ביצועי הקרן מול מדדי ההשוואה</h2>
+      <p class="desc">שינוי באחוזים מיום הבסיס. לחיצה על שם מסתירה או מציגה קו. M2 – נתון חודשי שמתפרסם באיחור של כחודש.</p>
+      <div class="toolbar">
+        <div class="legend" id="legend"></div>
+        <div class="seg" id="range" role="group" aria-label="טווח זמן">
+          <button data-r="1m">חודש</button><button data-r="3m">3 חודשים</button><button data-r="1y">שנה</button><button data-r="all" class="on">הכל</button>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="perf" aria-label="גרף ביצועי הקרן מול מדדים" role="img"></canvas></div>
+      <div class="empty" id="perf-empty" hidden>הגרף יתמלא אחרי ימי המסחר הראשונים – הרובוט מוסיף נקודה בכל סגירת מסחר בניו יורק.</div>
+    </section>
+
+    <section class="block grid-2" id="portfolio">
+      <div class="card"><h2 class="section-title">התיק</h2><p class="desc">מנה = 1,000$. מחירים במטבע המסחר; רווח והפסד בדולרים.</p><div id="holdings"></div></div>
+      <div class="card"><h2 class="section-title">פיזור לפי סקטורים</h2><p class="desc">לפי שווי נוכחי, כולל מזומן.</p><div id="sectors"></div></div>
+    </section>
+
+    <section class="block card" id="pending-orders">
+      <h2 class="section-title">פקודות ממתינות</h2>
+      <p class="desc">פקודה שמנהל התיק אישר מבוצעת ביום המסחר הבא, לפי מחיר הפתיחה הרשמי.</p>
+      <div id="pending"></div>
+    </section>
+
+    <section class="block card" id="trades">
+      <h2 class="section-title">יומן עסקאות</h2>
+      <p class="desc">כל העסקאות שבוצעו, עם מחיר, מקור ותאריך.</p>
+      <div id="trades-list"></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <b>URION Capital</b> · Young Vision. Timeless Ambition<br>
+    תיק דמו בכסף מדומה בלבד (הון התחלתי 100,000$). אין כאן ביצוע עסקאות אמיתיות, והאתר אינו ייעוץ השקעות ואינו המלצה לקנות או למכור ניירות ערך.
+    מחירים: Yahoo Finance (דרך yfinance), עם תאריך ושעה לכל מחיר. M2: FRED (St. Louis Fed).
+    <div class="status-line" id="robot-status"></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
