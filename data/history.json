@@ -1,1 +1,22 @@
-{"rows": []}
+{
+  "rows": [
+    {
+      "date": "2026-11-27",
+      "value": 100000,
+      "cash": 100000,
+      "invested": 0,
+      "daily_change_usd": 0,
+      "daily_change_pct": 0.0,
+      "total_return_pct": 0.0,
+      "bench": {
+        "SPX": 7297.4902,
+        "NDX": 26726.3906,
+        "DJI": 50774.9414,
+        "RSP": 218.38,
+        "BTC": 59866.3711
+      },
+      "recorded_at": "2026-11-30T12:12:20Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 27.11.2026"
+    }
+  ]
+}
