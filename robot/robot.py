@@ -288,6 +288,31 @@ def portfolio_value(pf):
     return round(pf["cash"] + invested, 2), round(invested, 2)
 
 
+def stop_risk(pf):
+    """סיכון לסטופ (החוקה, אורי 1.12.2026): לכל פוזיציה – מרחק לסטופ וההפסד בדולרים אם המחיר יורד לסטופ.
+    הסטופ לא מוכר אוטומטית; חציה בסגירה = התראה לדזמונד/יוסטון."""
+    total, missing, alerts = 0.0, [], []
+    for p in pf["positions"]:
+        stop, last = p.get("stop"), p.get("last_price")
+        fx = p.get("last_fx") or p.get("entry_fx") or 1.0
+        if not stop or not last:
+            p["stop_dist_pct"] = None
+            p["stop_risk_usd"] = None
+            missing.append(p["ticker"])
+            continue
+        p["stop_usd"] = round(stop * fx, 4)
+        p["stop_dist_pct"] = round((last - stop) / last * 100, 2)
+        p["stop_risk_usd"] = round(max(0.0, p["shares"] * (last - stop) * fx), 2)
+        p["stop_breached"] = last <= stop
+        if p["stop_breached"]:
+            alerts.append(p["ticker"])
+        total += p["stop_risk_usd"]
+    value, _ = portfolio_value(pf)
+    pf["stop_risk"] = {"usd": round(total, 2), "pct": round(total / value * 100, 3) if value else 0,
+                       "positions_without_stop": missing, "breached": alerts}
+    return pf["stop_risk"]
+
+
 def close_job(state, run_t, log, force=False):
     ny_today = run_t.astimezone(NY).date()
     # תאריך הסגירה = נר הסגירה האחרון של S&P 500 (בהרצה רגילה – היום)
@@ -298,6 +323,7 @@ def close_job(state, run_t, log, force=False):
     update_prices(state, run_t, log, "Close", only_date=bar_date)
     pf = state["portfolio"]
     value, invested = portfolio_value(pf)
+    sr = stop_risk(pf)
     bench = {}
     for k, sym in BENCHMARKS.items():
         try:
@@ -316,6 +342,7 @@ def close_job(state, run_t, log, force=False):
         "daily_change_usd": round(value - prev_value, 2),
         "daily_change_pct": round((value / prev_value - 1) * 100, 3),
         "total_return_pct": round((value / start - 1) * 100, 3),
+        "stop_risk_usd": sr["usd"], "stop_risk_pct": sr["pct"], "stop_breached": sr["breached"],
         "bench": bench, "recorded_at": iso(run_t), "source": f"{SOURCE} – מחירי סגירה {bar_date.strftime('%d.%m.%Y')}",
     }
     hist.append(row)
@@ -389,6 +416,7 @@ def main():
             try:
                 execute_orders(state, run_t, log)
                 update_prices(state, run_t, log, "Close")  # בזמן המסחר: המחיר האחרון
+                stop_risk(state["portfolio"])
                 status["last_open_date"] = today
                 status["last_open_run"] = iso(run_t)
                 did.append("open")

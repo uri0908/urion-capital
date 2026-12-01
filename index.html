@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <title>URION Capital – תיק השקעות</title>
 <meta name="description" content="URION Capital – תיק השקעות דמו (כסף מדומה). Young Vision. Timeless Ambition.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230b1f3a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23d9c38f'%3EU%3C/text%3E%3C/svg%3E">
@@ -21,6 +22,7 @@
       <a href="index.html" data-page="home">סקירה</a>
       <a href="index.html#portfolio">התיק</a>
       <a href="index.html#trades">עסקאות</a>
+      <a href="news.html" data-page="news">עדכוני שוק</a>
       <a href="documents.html" data-page="docs">מסמכים</a>
       <a href="team.html" data-page="team">הצוות</a>
       <a href="about.html" data-page="about">על הקרן</a>
@@ -43,6 +45,11 @@
       <div class="fig"><div class="label">מזומן</div><div class="value" id="k-cash">—</div><div class="sub" id="k-cash-sub"></div></div>
       <div class="fig"><div class="label">עדכון אחרון</div><div class="value" style="font-size:18px" id="k-updated">—</div><div class="sub" id="k-updated-sub"></div></div>
     </div>
+
+    <section class="block" id="market-note" hidden>
+      <div class="sec-head"><h2 class="section-title">עדכון השוק האחרון</h2><a class="more-link" href="news.html">כל העדכונים ←</a></div>
+      <div id="latest-note"></div>
+    </section>
 
     <section class="block" id="performance">
       <div class="sec-head">
@@ -67,7 +74,7 @@
     <section class="block portfolio" id="portfolio">
       <div>
         <div class="sec-head"><h2 class="section-title"><span class="idx">02</span>התיק</h2></div>
-        <p class="desc">מנה = 1,000$. מחירים במטבע המסחר; רווח והפסד בדולרים.</p>
+        <p class="desc">מנה = 1,000$. מחירים וסטופ במטבע המסחר; שווי, רווח והפסד וסיכון בדולרים. סטופ – רמה שמנתח הגרפים קובע ומנהל התיק מאשר. הוא לא מוכר אוטומטית: אם מחיר סגירה חוצה אותו, הצוות מתריע ומנהל התיק מחליט.</p>
         <div id="holdings"></div>
       </div>
       <div>
@@ -77,14 +84,23 @@
       </div>
     </section>
 
+    <section class="block" id="stop-risk">
+      <div class="sec-head"><h2 class="section-title"><span class="idx">03</span>סיכון לסטופ</h2></div>
+      <p class="desc">כמה אחוז מהתיק נפסיד בתרחיש הכי גרוע: כל הפוזיציות יורדות בבת אחת עד הסטופ שלהן. הרובוט מחשב את זה בכל ריצה; הגרף מתעדכן בכל סגירת מסחר.</p>
+      <div class="risk">
+        <div class="big"><div class="value num" id="r-pct">—</div><div class="sub" id="r-sub"></div><div class="alert" id="r-alert"></div></div>
+        <div class="risk-box"><canvas id="risk-chart" aria-label="סיכון לסטופ לאורך זמן" role="img"></canvas></div>
+      </div>
+    </section>
+
     <section class="block" id="pending-orders">
-      <div class="sec-head"><h2 class="section-title"><span class="idx">03</span>פקודות ממתינות</h2></div>
+      <div class="sec-head"><h2 class="section-title"><span class="idx">04</span>פקודות ממתינות</h2></div>
       <p class="desc">פקודה שמנהל התיק אישר מבוצעת ביום המסחר הבא, לפי מחיר הפתיחה הרשמי.</p>
       <div id="pending"></div>
     </section>
 
     <section class="block" id="trades">
-      <div class="sec-head"><h2 class="section-title"><span class="idx">04</span>יומן עסקאות</h2></div>
+      <div class="sec-head"><h2 class="section-title"><span class="idx">05</span>יומן עסקאות</h2></div>
       <p class="desc">כל העסקאות שבוצעו, עם מחיר, מקור ותאריך.</p>
       <div id="trades-list"></div>
     </section>

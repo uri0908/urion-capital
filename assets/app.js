@@ -180,6 +180,12 @@
       getJSON("data/pending_orders.json", { orders: [] }), getJSON("data/trades.json", { trades: [] }),
     ]);
     allRows = hist.rows || []; m2rows = m2.rows || [];
+    getJSON("data/newsletter.json", { issues: [] }).then((nl) => {
+      const last = sortIssues(nl.issues || [])[0];
+      if (!last) return;
+      $("#market-note").hidden = false;
+      $("#latest-note").innerHTML = `<div class="latest-note">${issueHTML(last, 3)}</div>`;
+    });
 
     // KPIs
     const value = pf.value ?? pf.starting_capital;
@@ -205,20 +211,53 @@
     }));
     if (window.Chart) renderChart(); else $("#perf-empty").hidden = false;
 
-    // holdings
+    // holdings – with stop, distance to stop and $ at risk (stop_risk from the robot)
     const pos = pf.positions || [];
+    const stopCell = (p) => p.stop == null ? "—" : N(num(p.stop) + " " + esc(p.currency));
+    const distCell = (p) => p.stop_dist_pct == null ? "—" : N((p.stop_dist_pct).toFixed(1) + "%");
     $("#holdings").innerHTML = pos.length ? `
       <div class="table-wrap"><table>
-        <thead><tr><th>טיקר</th><th>סקטור</th><th>מנות</th><th>סכום</th><th>מחיר כניסה</th><th>מחיר נוכחי</th><th>רווח/הפסד $</th><th>רווח/הפסד %</th><th>תאריך כניסה</th></tr></thead>
+        <thead><tr><th>טיקר</th><th>סקטור</th><th>מנות</th><th>סכום</th><th>מחיר כניסה</th><th>מחיר נוכחי</th><th>שווי נוכחי</th><th>רווח/הפסד $</th><th>רווח/הפסד %</th><th>סטופ</th><th>מרחק לסטופ</th><th>סיכון $ בסטופ</th><th>תאריך כניסה</th></tr></thead>
         <tbody>${pos.map((p) => `<tr>
           <td class="tk">${esc(p.ticker)}<span class="co">${esc(p.company)}</span></td>
           <td>${esc(p.sector)}</td><td>${N(p.portions)}</td><td>${N(usd(p.amount_usd))}</td>
           <td>${N(num(p.entry_price) + " " + esc(p.currency))}</td>
           <td>${N(num(p.last_price) + " " + esc(p.currency))}</td>
+          <td>${N(usd(p.value_usd ?? p.amount_usd, 0))}</td>
           <td class="${cls(p.pnl_usd)}">${N(usd(p.pnl_usd, 2))}</td>
           <td class="${cls(p.pnl_pct)}">${N(pct(p.pnl_pct))}</td>
+          <td>${stopCell(p)}</td>
+          <td class="${p.stop_breached || (p.stop_dist_pct != null && p.stop_dist_pct < 5) ? "stop-near" : ""}">${p.stop_breached ? "🔴 " : ""}${distCell(p)}</td>
+          <td>${p.stop_risk_usd == null ? "—" : N(usd(-p.stop_risk_usd, 0))}</td>
           <td>${N(dateHe(p.entry_date))}</td></tr>`).join("")}</tbody>
       </table></div>` : `<div class="empty">התיק כרגע <b>100% מזומן</b>. הפוזיציות יופיעו כאן אחרי הביצוע הראשון.</div>`;
+
+    // stop risk – big number + history
+    const sr = pf.stop_risk;
+    if (sr) {
+      $("#r-pct").textContent = "-" + Number(sr.pct).toFixed(2) + "%";
+      $("#r-sub").innerHTML = `${N(usd(-sr.usd, 0))} מתוך שווי התיק, אם כל ${N(pos.length)} הפוזיציות יורדות לסטופ בבת אחת`;
+      $("#r-alert").innerHTML = (sr.breached || []).length ? `🔴 מחיר הסגירה חצה את הסטופ: ${esc(sr.breached.join(", "))}` :
+        ((sr.positions_without_stop || []).length ? `בלי סטופ: ${esc(sr.positions_without_stop.join(", "))}` : "");
+    } else {
+      $("#r-sub").textContent = "יחושב בריצת הרובוט הבאה.";
+    }
+    const rrows = allRows.filter((r) => r.stop_risk_pct != null);
+    if (window.Chart && rrows.length) {
+      const grid = css("--rule"), text2 = css("--text-2"), bad = css("--bad");
+      const font = { family: "Heebo, Arial, sans-serif", size: 12 };
+      new Chart($("#risk-chart"), {
+        type: "line",
+        data: { labels: rrows.map((r) => dateHe(r.date)), datasets: [{ label: "סיכון לסטופ", data: rrows.map((r) => r.stop_risk_pct),
+          borderColor: bad, backgroundColor: bad + "22", fill: true, borderWidth: 2, pointRadius: rrows.length < 20 ? 4 : 0, tension: 0.15 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { rtl: true, textDirection: "rtl", backgroundColor: "#0b1f3a", bodyFont: font, titleFont: font,
+            callbacks: { label: (c) => ` ${c.parsed.y.toFixed(2)}% מהתיק · ${usd(-(rrows[c.dataIndex].stop_risk_usd || 0))}` } } },
+          scales: { x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, font, maxRotation: 0, autoSkipPadding: 24 } },
+            y: { position: "left", beginAtZero: true, grid: { color: grid }, border: { display: false },
+              ticks: { color: text2, font, maxTicksLimit: 5, callback: (v) => "‎" + v + "%" } } } },
+      });
+    }
 
     // sectors (by current value, cash shown separately)
     const bySector = {};
@@ -257,6 +296,31 @@
           <td class="${cls(t.realized_pnl_usd)}">${t.realized_pnl_usd != null ? N(usd(t.realized_pnl_usd, 2)) : "—"}</td>
           <td style="white-space:normal;min-width:180px;color:var(--muted)">${esc(t.price_source)}</td></tr>`).join("")}</tbody>
       </table></div>` : `<div class="empty">עוד לא בוצעו עסקאות.</div>`;
+  }
+
+
+  /* ---------- market notes (Desmond's newsletter) ---------- */
+  // newsletter.json: {"issues":[{id, published_at (ISO), slot: "morning"|"afternoon", title, lede, points:[...], portfolio:[...], ps?}]}
+  const sortIssues = (a) => a.slice().sort((x, y) => String(y.published_at).localeCompare(String(x.published_at)));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/🔴/g, '<span class="red">🔴</span>');
+  function issueHTML(i, maxPoints) {
+    const pts = maxPoints ? (i.points || []).slice(0, maxPoints) : (i.points || []);
+    const slot = i.slot === "afternoon" ? "עדכון צהריים" : "עדכון בוקר";
+    return `<article class="issue">
+      <div class="when"><span class="num">${esc(dtHe(i.published_at))}</span> · ${slot}</div>
+      <h3>${esc(i.title)}</h3>
+      ${i.lede ? `<p class="lede">${md(i.lede)}</p>` : ""}
+      <ul>${pts.map((x) => `<li>${md(x)}</li>`).join("")}</ul>
+      ${!maxPoints && (i.portfolio || []).length ? `<div class="pf"><b>מה זה אומר לתיק:</b><ul>${i.portfolio.map((x) => `<li>${md(x)}</li>`).join("")}</ul></div>` : ""}
+      ${!maxPoints && i.ps ? `<div class="ps">${md(i.ps)}</div>` : ""}
+      ${maxPoints ? `<a class="more-link" href="news.html">לעדכון המלא ←</a>` : ""}
+    </article>`;
+  }
+  async function news() {
+    const nl = await getJSON("data/newsletter.json", { issues: [] });
+    const list = sortIssues(nl.issues || []);
+    $("#news").innerHTML = list.length ? list.map((i) => issueHTML(i)).join("") :
+      `<div class="empty" style="margin-top:28px">העדכון הראשון יתפרסם מחר ב-08:00 (שעון ישראל).</div>`;
   }
 
   /* ---------- documents ---------- */
@@ -327,5 +391,6 @@
     if (p === "home") home();
     if (p === "docs") documents();
     if (p === "team") team();
+    if (p === "news") news();
   });
 })();
