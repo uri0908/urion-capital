@@ -193,7 +193,8 @@ def execute_orders(state, run_t, log):
                 amount = PORTION_USD * portions
                 if pf["cash"] + 1e-6 < amount:
                     raise ValueError(f"אין מספיק מזומן ({pf['cash']:.2f}$) לקנייה של {amount:.0f}$")
-                if (pos["portions"] if pos else 0) + portions > 5:
+                is_etf = str(o.get("market_cap_class", "")).upper() == "ETF"   # חוקה: ETF מדדים – בלי תקרה
+                if not is_etf and (pos["portions"] if pos else 0) + portions > 5:
                     raise ValueError("יותר מ-5 מנות במניה אחת – לא מבוצע (בדיקת שפיות)")
                 shares = amount / price_usd
                 pf["cash"] = round(pf["cash"] - amount, 2)

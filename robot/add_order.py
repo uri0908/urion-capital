@@ -69,8 +69,9 @@ def main():
 
     if not (a.action and a.ticker and a.portions):
         raise SystemExit("צריך: BUY/SELL TICKER PORTIONS")
-    if not 1 <= a.portions <= 5:
-        raise SystemExit("מנות: 1 עד 5")
+    max_p = 100 if (a.cap_class or "").upper() == "ETF" else 5   # חוקה: ETF מדדים – בלי תקרה
+    if not 1 <= a.portions <= max_p:
+        raise SystemExit(f"מנות: 1 עד {max_p}")
     if not a.approval:
         raise SystemExit("חובה --approval עם הנוסח של אורי ('מאשר ...')")
     oid = f"O-{now[:10].replace('-', '')}-{a.ticker}-{a.action}"
