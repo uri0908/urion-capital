@@ -8,7 +8,7 @@
   const getJSON = (p, d) => fetch(p + bust()).then((r) => (r.ok ? r.json() : d)).catch(() => d);
 
   const usd = (v, dig = 0) => v == null || isNaN(v) ? "—" :
-    "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: dig, maximumFractionDigits: dig });
+    (v < 0 ? "-" : "") + "$" + Math.abs(Number(v)).toLocaleString("en-US", { minimumFractionDigits: dig, maximumFractionDigits: dig });
   const num = (v, dig = 2) => v == null || isNaN(v) ? "—" : Number(v).toLocaleString("en-US", { minimumFractionDigits: dig, maximumFractionDigits: dig });
   const pct = (v, dig = 2) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(dig) + "%";
   const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
@@ -66,7 +66,8 @@
     return { labels: rows.map((r) => r.date), data };
   }
 
-  let chart, allRows = [], m2rows = [], range = "all";
+  let chart, allRows = [], m2rows = [], range = "all", unit = "pct";
+  const BASE_USD = 100000;
   const hidden = new Set();
 
   function renderChart() {
@@ -97,7 +98,10 @@
       spanGaps: true, hidden: hidden.has(x.key), stepped: x.key === "M2", order: x.key === "FUND" ? 0 : 1,
     }));
     const lastVal = (arr) => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return arr[i]; return null; };
-    const fmt = (v) => (v == null ? "—" : (v - 100 >= 0 ? "+" : "") + (v - 100).toFixed(2) + "%");
+    // pct: change in % · usd: what $100,000 put in that series at the start of the range is worth now
+    const fmtPct = (v) => (v == null ? "—" : (v - 100 >= 0 ? "+" : "") + (v - 100).toFixed(2) + "%");
+    const fmtUsd = (v) => (v == null ? "—" : "$" + Math.round(v * BASE_USD / 100).toLocaleString("en-US"));
+    const fmt = unit === "usd" ? fmtUsd : fmtPct;
 
     // Direct labels: "+1.23%" at the end of every visible line, nudged apart so they never overlap.
     const endLabels = {
@@ -149,7 +153,7 @@
         scales: {
           x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, font, maxRotation: 0, autoSkipPadding: 24 } },
           y: { position: "left", grid: { color: grid, drawTicks: false }, border: { display: false },
-               ticks: { color: text2, font, padding: 8, maxTicksLimit: 6, callback: (v) => "‎" + (v - 100 > 0 ? "+" : "") + (v - 100).toFixed(Math.abs(v - 100) < 2 ? 1 : 0) + "%" } },
+               ticks: { color: text2, font, padding: 8, maxTicksLimit: 6, callback: (v) => "‎" + (unit === "usd" ? "$" + (v * BASE_USD / 100 / 1000).toFixed(Math.abs(v - 100) < 2 ? 1 : 0) + "K" : (v - 100 > 0 ? "+" : "") + (v - 100).toFixed(Math.abs(v - 100) < 2 ? 1 : 0) + "%") } },
         },
       },
     };
@@ -159,11 +163,11 @@
     // Return board beside the chart: every series with its % for the selected range, best first.
     const rangeName = { "1m": "חודש", "3m": "3 חודשים", "1y": "שנה", all: "מתחילת הדרך" }[range];
     const ranked = datasets.map((d) => ({ d, v: lastVal(d.data) })).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9));
-    $("#board").innerHTML = `<div class="head"><span>סדרה</span><span>תשואה · ${esc(rangeName)}</span></div>` +
+    $("#board").innerHTML = `<div class="head"><span>סדרה</span><span>${unit === "usd" ? "שווי 100,000$" : "תשואה"} · ${esc(rangeName)}</span></div>` +
       ranked.map(({ d, v }) =>
         `<button class="${d.key === "FUND" ? "fund" : ""} ${hidden.has(d.key) ? "off" : ""}" data-k="${d.key}" aria-pressed="${!hidden.has(d.key)}">
            <span class="sw" style="background:${d.borderColor}"></span><span class="nm">${esc(d.label)}</span>
-           <span class="vl num ${cls(v == null ? 0 : v - 100)}">${fmt(v)}</span></button>`).join("") +
+           <span class="vl num ${cls(v == null ? 0 : v - 100)}">${fmt(v)}${unit === "usd" ? `<small>${fmtPct(v)}</small>` : ""}</span></button>`).join("") +
       `<div class="foot">${N(esc(dateHe(rows[0].date)))} – ${N(esc(dateHe(rows[rows.length - 1].date)))}</div>`;
     $("#board").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); renderChart();
@@ -194,6 +198,10 @@
     document.querySelectorAll("#range button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", x === b));
       range = b.dataset.r; renderChart();
+    }));
+    document.querySelectorAll("#unit button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#unit button").forEach((x) => x.classList.toggle("on", x === b));
+      unit = b.dataset.u; renderChart();
     }));
     if (window.Chart) renderChart(); else $("#perf-empty").hidden = false;
 

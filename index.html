@@ -47,11 +47,16 @@
     <section class="block" id="performance">
       <div class="sec-head">
         <h2 class="section-title"><span class="idx">01</span>ביצועים מול המדדים</h2>
+        <div class="controls">
+        <div class="seg" id="unit" role="group" aria-label="תצוגה">
+          <button data-u="pct" class="on">אחוזים</button><button data-u="usd">סכומים ($)</button>
+        </div>
         <div class="seg" id="range" role="group" aria-label="טווח זמן">
           <button data-r="1m">חודש</button><button data-r="3m">3 חודשים</button><button data-r="1y">שנה</button><button data-r="all" class="on">הכל</button>
         </div>
+        </div>
       </div>
-      <p class="desc">שינוי באחוזים מתחילת הטווח שנבחר. לחיצה על שם בטבלה מסתירה או מציגה את הקו. M2 – נתון חודשי שמתפרסם באיחור של כחודש.</p>
+      <p class="desc">"אחוזים" – השינוי מתחילת הטווח שנבחר. "סכומים" – כמה שווים היום 100,000$ שהושקעו בתחילת הטווח בכל אחד מהם (הקרן ובכל מדד). לחיצה על שם בטבלה מסתירה או מציגה את הקו. M2 – נתון חודשי שמתפרסם באיחור של כחודש.</p>
       <div class="perf">
         <div class="chart-box"><canvas id="perf" aria-label="גרף ביצועי הקרן מול מדדים" role="img"></canvas></div>
         <div class="board" id="board" aria-label="תשואה לפי סדרה"></div>
@@ -59,7 +64,7 @@
       <div class="empty" id="perf-empty" hidden>הגרף יתמלא אחרי ימי המסחר הראשונים – הרובוט מוסיף נקודה בכל סגירת מסחר בניו יורק.</div>
     </section>
 
-    <section class="block grid-2" id="portfolio">
+    <section class="block portfolio" id="portfolio">
       <div>
         <div class="sec-head"><h2 class="section-title"><span class="idx">02</span>התיק</h2></div>
         <p class="desc">מנה = 1,000$. מחירים במטבע המסחר; רווח והפסד בדולרים.</p>
