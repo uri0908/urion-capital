@@ -290,7 +290,7 @@
         <tbody>${tr.map((t) => `<tr>
           <td>${N(dateHe(t.date))}</td>
           <td><span class="tag ${t.action === "BUY" ? "buy" : "sell"}">${t.action === "BUY" ? "קנייה" : "מכירה"}</span></td>
-          <td class="tk">${esc(t.ticker)}<span class="co">${esc(t.company)}</span></td>
+          <td class="tk">${esc(t.ticker)}<span class="co">${esc(t.company)}</span>${t.backdated ? `<span class="tag wait" style="margin-top:3px">${esc(t.backdated)}</span>` : ""}</td>
           <td>${N(t.portions)}</td><td>${N(num(t.price) + " " + esc(t.currency))}</td><td>${N(num(t.shares, 4))}</td>
           <td>${N(usd(t.amount_usd ?? t.proceeds_usd, 2))}</td>
           <td class="${cls(t.realized_pnl_usd)}">${t.realized_pnl_usd != null ? N(usd(t.realized_pnl_usd, 2)) : "—"}</td>
