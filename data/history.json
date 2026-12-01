@@ -36,6 +36,27 @@
       "recorded_at": "2026-12-01T20:48:55Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 30.11.2026",
       "note": "עודכן 1.12.2026: 17 קניות (סקטורים 1–3) בשער הפתיחה של 30.11 (הוראת אורי); שווי לפי סגירת 30.11"
+    },
+    {
+      "date": "2026-12-01",
+      "value": 101252.0,
+      "cash": 75000.0,
+      "invested": 26252.0,
+      "daily_change_usd": 871.03,
+      "daily_change_pct": 0.868,
+      "total_return_pct": 1.252,
+      "stop_risk_usd": 4906.44,
+      "stop_risk_pct": 4.846,
+      "stop_breached": [],
+      "bench": {
+        "SPX": 7404.2002,
+        "NDX": 27523.7676,
+        "DJI": 50935.3281,
+        "RSP": 218.59,
+        "BTC": 60310.0
+      },
+      "recorded_at": "2026-12-01T21:58:00Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 01.12.2026"
     }
   ]
 }
