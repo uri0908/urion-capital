@@ -236,7 +236,7 @@
     const sr = pf.stop_risk;
     if (sr) {
       $("#r-pct").textContent = "-" + Number(sr.pct).toFixed(2) + "%";
-      $("#r-sub").innerHTML = `${N(usd(-sr.usd, 0))} מתוך שווי התיק, אם כל ${N(pos.length)} הפוזיציות יורדות לסטופ בבת אחת`;
+      $("#r-sub").innerHTML = `הפסד של ${N(usd(sr.usd, 0))} מתוך ${N(usd(value, 0))}, אם כל ${N(pos.length)} הפוזיציות יורדות לסטופ בבת אחת`;
       $("#r-alert").innerHTML = (sr.breached || []).length ? `🔴 מחיר הסגירה חצה את הסטופ: ${esc(sr.breached.join(", "))}` :
         ((sr.positions_without_stop || []).length ? `בלי סטופ: ${esc(sr.positions_without_stop.join(", "))}` : "");
     } else {
@@ -320,7 +320,7 @@
     const nl = await getJSON("data/newsletter.json", { issues: [] });
     const list = sortIssues(nl.issues || []);
     $("#news").innerHTML = list.length ? list.map((i) => issueHTML(i)).join("") :
-      `<div class="empty" style="margin-top:28px">העדכון הראשון יתפרסם מחר ב-08:00 (שעון ישראל).</div>`;
+      `<div class="empty" style="margin-top:28px">העדכון הראשון יתפרסם ב-08:00 (שעון ישראל).</div>`;
   }
 
   /* ---------- documents ---------- */
