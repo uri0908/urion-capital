@@ -42,10 +42,10 @@
     },
     {
       "date": "2026-12-01",
-      "value": 101951.97,
+      "value": 101952.24,
       "cash": 51000.0,
-      "invested": 50951.97,
-      "daily_change_usd": 1464.26,
+      "invested": 50952.24,
+      "daily_change_usd": 1464.53,
       "daily_change_pct": 1.457,
       "total_return_pct": 1.952,
       "stop_risk_usd": 7752.69,
@@ -56,11 +56,10 @@
         "NDX": 27523.7676,
         "DJI": 50935.3281,
         "RSP": 218.59,
-        "BTC": 60266.0
+        "BTC": 60260.4414
       },
-      "recorded_at": "2026-12-01T22:13:59Z",
-      "source": "Yahoo Finance (yfinance) – מחירי סגירה 01.12.2026",
-      "note": "עודכן 2.12.2026 אחרי הרישום בדיעבד; שווי לפי סגירת 1.12"
+      "recorded_at": "2026-12-01T22:15:12Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 01.12.2026"
     }
   ]
 }
