@@ -93,6 +93,7 @@ def main():
         docs = load("documents.json", {"documents": []})
         if not any(d["pdf"] == a.report for d in docs["documents"]):
             docs["documents"].append({
+                "type": "entry",
                 "ticker": order["ticker"], "company": a.company,
                 "title": a.doc_title or f"{a.company} – דוח מחקר", "date": a.doc_date or now[:10],
                 "pdf": a.report,

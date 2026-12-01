@@ -33,12 +33,13 @@
     const st = await getJSON("data/status.json", {});
     const last = (st.runs || []).slice(-1)[0];
     if (!last) { el.textContent = "הרובוט עוד לא רץ."; return; }
+    el.classList.toggle("err", !last.ok);
     el.innerHTML = `ריצת רובוט אחרונה: ${esc(dtHe(last.at))} · ${last.ok ? "תקין" : "נרשמה שגיאה – ינסה שוב בריצה הבאה"}`;
   }
 
   /* ---------- home ---------- */
   const SERIES = [
-    { key: "FUND", name: "URION Capital", color: "--s1", width: 3 },
+    { key: "FUND", name: "URION Capital", color: "--s1", width: 2.75 },
     { key: "SPX", name: "S&P 500", color: "--s2" },
     { key: "NDX", name: 'נאסד"ק 100', color: "--s3" },
     { key: "DJI", name: "דאו ג'ונס", color: "--s4" },
@@ -78,45 +79,93 @@
       const from = new Date(last - days * 864e5).toISOString().slice(0, 10);
       rows = rows.filter((r) => r.date >= from);
     }
+    const perfWrap = box.closest(".perf");
     if (rows.length < 2) {
       $("#perf-empty").hidden = false;
-      box.parentElement.hidden = true;
+      perfWrap.hidden = true;
       return;
     }
     $("#perf-empty").hidden = true;
-    box.parentElement.hidden = false;
+    perfWrap.hidden = false;
     const s = buildSeries(rows, m2rows);
-    const grid = css("--border"), text2 = css("--text-2");
+    const grid = css("--rule"), text2 = css("--text-2"), ink = css("--text"), surface = css("--bg");
+    const font = { family: "Heebo, Arial, sans-serif", size: 12 };
     const datasets = SERIES.filter((x) => s.data[x.key] && s.data[x.key].some((v) => v != null)).map((x) => ({
       label: x.name, key: x.key, data: s.data[x.key], borderColor: css(x.color), backgroundColor: css(x.color),
-      borderWidth: x.width || 2, borderDash: x.dash || [], pointRadius: 0, pointHoverRadius: 5, tension: 0.15,
-      spanGaps: true, hidden: hidden.has(x.key), stepped: x.key === "M2",
+      borderWidth: x.width || 1.75, borderDash: x.dash || [], pointRadius: 0, pointHoverRadius: 4,
+      pointHoverBorderWidth: 2, pointHoverBorderColor: surface, tension: 0.15,
+      spanGaps: true, hidden: hidden.has(x.key), stepped: x.key === "M2", order: x.key === "FUND" ? 0 : 1,
     }));
+    const lastVal = (arr) => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return arr[i]; return null; };
+    const fmt = (v) => (v == null ? "—" : (v - 100 >= 0 ? "+" : "") + (v - 100).toFixed(2) + "%");
+
+    // Direct labels: "+1.23%" at the end of every visible line, nudged apart so they never overlap.
+    const endLabels = {
+      id: "endLabels",
+      afterDatasetsDraw(c) {
+        const { ctx, chartArea } = c;
+        const items = [];
+        c.data.datasets.forEach((d, i) => {
+          const meta = c.getDatasetMeta(i);
+          if (!c.isDatasetVisible(i) || !meta.data.length) return;
+          let idx = d.data.length - 1; while (idx > 0 && d.data[idx] == null) idx--;
+          const pt = meta.data[idx]; if (!pt) return;
+          items.push({ y: pt.y, x: pt.x, color: d.borderColor, text: fmt(d.data[idx]), fund: d.key === "FUND" });
+        });
+        items.sort((a, b) => a.y - b.y);
+        const gap = 16;
+        for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < gap) items[i].y = items[i - 1].y + gap;
+        const over = items.length ? items[items.length - 1].y - (chartArea.bottom - 6) : 0;
+        if (over > 0) items.forEach((it) => (it.y -= over));
+        ctx.save();
+        ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.direction = "ltr";
+        items.forEach((it) => {
+          const x = chartArea.right + 10;
+          ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(x, it.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = `${it.fund ? 700 : 500} 12px Heebo, Arial, sans-serif`;
+          ctx.fillStyle = it.fund ? ink : text2;
+          ctx.fillText(it.text, x + 8, it.y);
+        });
+        ctx.restore();
+      },
+    };
     const cfg = {
       type: "line",
       data: { labels: s.labels.map(dateHe), datasets },
+      plugins: [endLabels],
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { right: 72, top: 8 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { display: false },
           tooltip: {
-            rtl: true, textDirection: "rtl", padding: 10,
-            callbacks: { label: (c) => ` ${c.dataset.label}: ${c.parsed.y == null ? "—" : (c.parsed.y - 100 >= 0 ? "+" : "") + (c.parsed.y - 100).toFixed(2) + "%"}` },
+            rtl: true, textDirection: "rtl", padding: 12, boxPadding: 6, usePointStyle: true,
+            backgroundColor: "#0b1f3a", titleFont: { ...font, weight: 600 }, bodyFont: font,
+            itemSort: (a, b) => (b.parsed.y ?? -1e9) - (a.parsed.y ?? -1e9),
+            callbacks: { label: (c) => ` ${c.dataset.label}  ${fmt(c.parsed.y)}` },
           },
         },
         scales: {
-          x: { grid: { display: false }, ticks: { color: text2, maxRotation: 0, autoSkipPadding: 18 } },
-          y: { position: "right", grid: { color: grid }, ticks: { color: text2, callback: (v) => (v - 100 >= 0 ? "+" : "") + (v - 100).toFixed(0) + "%" } },
+          x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, font, maxRotation: 0, autoSkipPadding: 24 } },
+          y: { position: "left", grid: { color: grid, drawTicks: false }, border: { display: false },
+               ticks: { color: text2, font, padding: 8, maxTicksLimit: 6, callback: (v) => "‎" + (v - 100 > 0 ? "+" : "") + (v - 100).toFixed(Math.abs(v - 100) < 2 ? 1 : 0) + "%" } },
         },
       },
     };
     if (chart) chart.destroy();
     chart = new Chart(box, cfg);
-    // legend chips
-    $("#legend").innerHTML = datasets.map((d) =>
-      `<button class="chip ${hidden.has(d.key) ? "off" : ""}" data-k="${d.key}" aria-pressed="${!hidden.has(d.key)}"><i style="background:${d.borderColor}"></i>${esc(d.label)}</button>`).join("");
-    $("#legend").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+
+    // Return board beside the chart: every series with its % for the selected range, best first.
+    const rangeName = { "1m": "חודש", "3m": "3 חודשים", "1y": "שנה", all: "מתחילת הדרך" }[range];
+    const ranked = datasets.map((d) => ({ d, v: lastVal(d.data) })).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9));
+    $("#board").innerHTML = `<div class="head"><span>סדרה</span><span>תשואה · ${esc(rangeName)}</span></div>` +
+      ranked.map(({ d, v }) =>
+        `<button class="${d.key === "FUND" ? "fund" : ""} ${hidden.has(d.key) ? "off" : ""}" data-k="${d.key}" aria-pressed="${!hidden.has(d.key)}">
+           <span class="sw" style="background:${d.borderColor}"></span><span class="nm">${esc(d.label)}</span>
+           <span class="vl num ${cls(v == null ? 0 : v - 100)}">${fmt(v)}</span></button>`).join("") +
+      `<div class="foot">${N(esc(dateHe(rows[0].date)))} – ${N(esc(dateHe(rows[rows.length - 1].date)))}</div>`;
+    $("#board").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); renderChart();
     }));
   }
@@ -137,8 +186,9 @@
     $("#k-day-sub").innerHTML = pf.valuation_date ? `סגירה ${esc(dateHe(pf.valuation_date))} · ${N(usd(pf.daily_change_usd))}` : "עוד לא נרשם יום מסחר";
     $("#k-cash").innerHTML = N(usd(pf.cash));
     $("#k-cash-sub").innerHTML = `${N(((pf.cash / value) * 100).toFixed(1) + "%")} מהתיק`;
-    $("#k-updated").textContent = pf.last_updated ? dtHe(pf.last_updated) : "—";
-    $("#k-updated-sub").innerHTML = pf.last_updated ? "שעון ישראל · ניו יורק " + N(esc((pf.last_updated_ny || "").slice(11))) : "";
+    const up = pf.last_updated ? dtHe(pf.last_updated).split(/,\s*/) : null;
+    $("#k-updated").innerHTML = up ? N(esc(up[0])) : "—";
+    $("#k-updated-sub").innerHTML = up ? `${N(esc(up[1] || ""))} שעון ישראל · ניו יורק ${N(esc((pf.last_updated_ny || "").slice(11, 16)))}` : "";
 
     // chart
     document.querySelectorAll("#range button").forEach((b) => b.addEventListener("click", () => {
@@ -202,25 +252,47 @@
   }
 
   /* ---------- documents ---------- */
+  // documents.json: {"documents":[{type:"weekly"|"entry", ticker?, company?, title, date, pdf, summary?}]}
+  // entry = "why we bought" report – shown only after the buy was executed (trades.json).
+  const DOC_TABS = [
+    { key: "weekly", name: "סקירות שבועיות", desc: "סקירה שבועית של התיק: ביצועים מול המדדים, מה עבד ומה לא, אירועים שהשפיעו והלקחים." },
+    { key: "entry", name: "סיבות לכניסה", desc: "דוח המחקר המלא שמאחורי כל פוזיציה: התזה, המספרים, הצוות האדום, הגרף וכמה מנות ולמה. מתפרסם רק אחרי שהקנייה בוצעה." },
+  ];
   async function documents() {
     const [docs, trades] = await Promise.all([getJSON("data/documents.json", { documents: [] }), getJSON("data/trades.json", { trades: [] })]);
     const bought = new Set((trades.trades || []).filter((t) => t.action === "BUY").map((t) => t.ticker));
-    const list = (docs.documents || []).filter((d) => bought.has(d.ticker)).sort((a, b) => b.date.localeCompare(a.date));
+    const all = (docs.documents || []).map((d) => ({ ...d, type: d.type || (d.ticker ? "entry" : "weekly") }))
+      .filter((d) => d.type !== "entry" || bought.has(d.ticker))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const el = $("#docs");
-    if (!list.length) { el.innerHTML = `<div class="empty">עוד אין מסמכים. מוצגים כאן רק מסמכים של פוזיציות שנכנסו לתיק בפועל.</div>`; return; }
-    el.innerHTML = `<div class="docs">${list.map((d, i) => `
-      <article class="card doc">
-        <span class="tag buy">${esc(d.ticker)}</span>
-        <h3>${esc(d.title)}</h3>
-        <div class="meta">${esc(d.company)} · ${N(dateHe(d.date))}</div>
-        <div class="actions"><a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener">פתיחת ה-PDF</a>
-        <button class="btn ghost" data-i="${i}">תצוגה כאן</button></div>
-      </article>`).join("")}</div><div id="viewer"></div>`;
-    el.querySelectorAll("button[data-i]").forEach((b) => b.addEventListener("click", () => {
-      const d = list[+b.dataset.i];
-      $("#viewer").innerHTML = `<div class="viewer"><iframe src="${esc(d.pdf)}" title="${esc(d.title)}"></iframe></div>`;
-      $("#viewer").scrollIntoView({ behavior: "smooth" });
-    }));
+    let tab = (location.hash || "").slice(1);
+    if (!DOC_TABS.some((t) => t.key === tab)) tab = "weekly";
+    const draw = () => {
+      const t = DOC_TABS.find((x) => x.key === tab);
+      const list = all.filter((d) => d.type === tab);
+      el.innerHTML = `<div class="tabs" role="tablist">${DOC_TABS.map((x) =>
+          `<button role="tab" aria-selected="${x.key === tab}" class="${x.key === tab ? "on" : ""}" data-t="${x.key}">${esc(x.name)}<span class="count num">${all.filter((d) => d.type === x.key).length}</span></button>`).join("")}</div>
+        <p class="tab-desc">${esc(t.desc)}</p>
+        ${list.length ? `<ul class="doc-list">${list.map((d, i) => `
+          <li class="doc-row">
+            <time class="num">${esc(dateHe(d.date))}</time>
+            <div>
+              <div class="kind">${tab === "entry" ? esc(d.ticker) + " · דוח כניסה" : "סקירה שבועית"}</div>
+              <h3>${esc(d.title)}</h3>
+              ${d.company || d.summary ? `<div class="meta">${esc(d.summary || d.company)}</div>` : ""}
+            </div>
+            <div class="actions"><a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener">PDF</a><button class="btn ghost" data-i="${i}">תצוגה כאן</button></div>
+          </li>`).join("")}</ul>`
+        : `<div class="empty">${tab === "entry" ? "עוד אין דוחות כניסה – הם יופיעו כאן אחרי הקניות הראשונות." : "עוד אין סקירות שבועיות – הראשונה תתפרסם בסוף שבוע המסחר הראשון."}</div>`}
+        <div id="viewer"></div>`;
+      el.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.t; history.replaceState(null, "", "#" + tab); draw(); }));
+      el.querySelectorAll("button[data-i]").forEach((b) => b.addEventListener("click", () => {
+        const d = list[+b.dataset.i];
+        $("#viewer").innerHTML = `<div class="viewer"><iframe src="${esc(d.pdf)}" title="${esc(d.title)}"></iframe></div>`;
+        $("#viewer").scrollIntoView({ behavior: "smooth" });
+      }));
+    };
+    draw();
   }
 
   /* ---------- team ---------- */
@@ -228,13 +300,13 @@
     const t = await getJSON("data/team.json", { agents: [] });
     $("#team").innerHTML = (t.agents || []).map((a, i) => `
       <article class="card agent" style="--c1:${esc(a.c1)};--c2:${esc(a.c2)}">
-        <div class="top" data-num="0${i + 1}">
-          <div class="avatar" aria-hidden="true">${esc(a.emoji)}</div>
-          <h3>${esc(a.name)}</h3><div class="role">${esc(a.role)}</div>
+        <div class="top">
+          <div class="mono" aria-hidden="true">${esc((a.name || "?").trim().charAt(0))}</div>
+          <div><div class="num-tag num">0${i + 1}</div><h3>${esc(a.name)}</h3><div class="role">${esc(a.role)}</div></div>
         </div>
         <div class="body">
-          <p class="quote">"${esc(a.quote)}"</p>
-          <h4>התפקיד</h4><p style="margin:0;font-size:14px">${esc(a.job)}</p>
+          <p class="quote">״${esc(a.quote)}״</p>
+          <h4>התפקיד</h4><p>${esc(a.job)}</p>
           <h4>איך הוא חושב</h4><ul>${(a.thinking || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           <h4>מה עשה לאחרונה</h4><ul class="recent">${(a.recent || []).slice(0, 4).map((r) => `<li><time class="num">${esc(dateHe(r.date))}</time><span>${esc(r.text)}</span></li>`).join("") || "<li>עוד אין פעילות.</li>"}</ul>
         </div>
