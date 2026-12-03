@@ -51,11 +51,23 @@ def load(name, default):
         return json.load(f)
 
 
+def _no_nan(o):
+    """NaN/Infinity אינם JSON חוקי – הדפדפן לא יקרא את הקובץ והאתר יתרוקן. הופכים ל-null."""
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    if isinstance(o, dict):
+        return {k: _no_nan(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_no_nan(v) for v in o]
+    return o
+
+
 def save(name, obj):
+    obj = _no_nan(obj)
     p = DATA / name
     tmp = p.with_suffix(".tmp")
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
+        json.dump(obj, f, ensure_ascii=False, indent=2, allow_nan=False)
         f.write("\n")
     os.replace(tmp, p)
 
@@ -265,6 +277,9 @@ def update_prices(state, run_t, log, field="Close", only_date=None):
             h = daily(p["ticker"], "1mo")
             if only_date:
                 h = h[h.index.date <= only_date]
+            h = h.dropna(subset=[field])   # נר בלי מחיר (בורסה זרה/לפני פתיחה) – לא נכנס; NaN שובר את ה-JSON של האתר
+            if h.empty:
+                raise RuntimeError("אין מחיר תקין")
             ts = h.index[-1]
             cur, price = normalize_currency(currency_of(p["ticker"]), float(h[field].iloc[-1]))
             fx = fx_to_usd(cur, ts.date(), "Close")
@@ -277,7 +292,7 @@ def update_prices(state, run_t, log, field="Close", only_date=None):
             p["pnl_usd"] = round(p["value_usd"] - p["amount_usd"], 2)
             p["pnl_pct"] = round(p["pnl_usd"] / p["amount_usd"] * 100, 2) if p["amount_usd"] else 0
             # שינוי יומי
-            if len(h) >= 2:
+            if len(h) >= 2 and not math.isnan(float(h["Close"].iloc[-2])):
                 prev = float(h["Close"].iloc[-2])
                 p["day_change_pct"] = round((float(h[field].iloc[-1]) / prev - 1) * 100, 2)
         except Exception as e:
@@ -314,12 +329,16 @@ def stop_risk(pf):
     return pf["stop_risk"]
 
 
-def close_job(state, run_t, log, force=False):
+def close_job(state, run_t, log, force=False, target=None):
     ny_today = run_t.astimezone(NY).date()
-    # תאריך הסגירה = נר הסגירה האחרון של S&P 500 (בהרצה רגילה – היום)
-    spx = daily("^GSPC", "1mo")
+    # תאריך הסגירה = נר הסגירה האחרון של S&P 500 (בהרצה רגילה – היום); target = השלמת סגירה שהוחמצה
+    spx = daily("^GSPC", "1mo").dropna(subset=["Close"])
+    if target:
+        spx = spx[spx.index.date <= target]
     bar_date = spx.index[-1].date()
-    if not force and bar_date != ny_today:
+    if target and bar_date != target:
+        raise RuntimeError(f"אין נר סגירה של S&P 500 ל-{target}")
+    if not force and not target and bar_date != ny_today:
         raise RuntimeError(f"נר הסגירה של היום ({ny_today}) עוד לא זמין – ננסה בריצה הבאה")
     update_prices(state, run_t, log, "Close", only_date=bar_date)
     pf = state["portfolio"]
@@ -329,7 +348,7 @@ def close_job(state, run_t, log, force=False):
     for k, sym in BENCHMARKS.items():
         try:
             h = daily(sym, "1mo")
-            h = h[h.index.date <= bar_date]
+            h = h[h.index.date <= bar_date].dropna(subset=["Close"])
             bench[k] = round(float(h["Close"].iloc[-1]), 4)
         except Exception as e:
             log(f"מדד {k}: {e}", error=True)
@@ -408,6 +427,22 @@ def main():
     want_open = a.mode in ("auto", "open")
     want_close = a.mode in ("auto", "close")
     did = []
+    # השלמת סגירות שהוחמצו (GitHub לפעמים מעכב/מדלג על ריצות מתוזמנות) – כל יום מסחר שעבר בלי שורה ב-history
+    if a.mode in ("auto", "close"):
+        last = status.get("last_close_date")
+        if last:
+            d = dt.date.fromisoformat(last) + dt.timedelta(days=1)
+            while d < ny.date():
+                if is_trading_day(d):
+                    try:
+                        close_job(state, run_t, log, target=d)
+                        status["last_close_date"] = d.isoformat()
+                        status["last_close_run"] = iso(run_t)
+                        did.append(f"close {d.isoformat()} (השלמה)")
+                    except Exception as e:
+                        log(f"השלמת סגירה {d} נכשלה: {e}", error=True)
+                        break
+                d += dt.timedelta(days=1)
     if not trading and not a.force:
         log(f"{ny.date()} אינו יום מסחר ב-NYSE – אין מה לעשות")
     else:
