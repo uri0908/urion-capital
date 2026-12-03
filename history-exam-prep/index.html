@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>היסטוריה בכיף ⚡ הכנה למבחן</title>
+  <meta name="description" content="משחקים, כרטיסיות וסימולציה למבחן בהיסטוריה: לאומיות, המהפכה הצרפתית, ביסמרק ועוד">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <button class="back-btn hidden" id="backBtn" aria-label="חזרה לדף הבית">→</button>
+    <div class="logo" id="logo" role="img" aria-label="היסטוריה בכיף">
+      <span class="logo-icon">⚡</span><span class="logo-text">היסטוריה<b>בכיף</b></span>
+    </div>
+    <div class="visits hidden" id="visits" title="מספר כניסות לאתר">👀 <span id="visitsNum">0</span> כניסות</div>
+  </header>
+
+  <main id="app">
+    <!-- דף הבית -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <h1>מתכוננים למבחן<br><span class="grad-text">בלי להשתעמם</span> 🎯</h1>
+        <p class="hero-sub">10 מושגים · 8 במבחן · בוחרים 5 · כותבים 2-3 שורות על כל אחד</p>
+        <div class="stats-row" id="homeStats"></div>
+      </div>
+      <div class="modes">
+        <a class="mode-card c1" href="#cards"><span class="m-emoji">🃏</span><span class="m-title">כרטיסיות</span><span class="m-desc">הופכים, בודקים, חוזרים על מה שלא ידעתם</span></a>
+        <a class="mode-card c2" href="#quiz"><span class="m-emoji">🧠</span><span class="m-title">חידון אמריקאי</span><span class="m-desc">ניקוד, רצפים והסבר מיידי</span></a>
+        <a class="mode-card c3" href="#match"><span class="m-emoji">⏱️</span><span class="m-title">משחק התאמה</span><span class="m-desc">מושג ↔ הגדרה, נגד השעון</span></a>
+        <a class="mode-card c4" href="#who"><span class="m-emoji">🕵️</span><span class="m-title">מי אני?</span><span class="m-desc">פחות רמזים = יותר נקודות</span></a>
+        <a class="mode-card c5" href="#exam"><span class="m-emoji">📝</span><span class="m-title">סימולציית מבחן</span><span class="m-desc">8 מושגים, בוחרים 5, כותבים ובודקים</span></a>
+        <a class="mode-card c6" href="#summary"><span class="m-emoji">📚</span><span class="m-title">סיכום מהיר</span><span class="m-desc">כל 10 המושגים — לקריאה לפני המבחן</span></a>
+      </div>
+      <p class="tip">💡 טיפ: במבחן לא צריך תאריכים — צריך את הרעיון המרכזי + 2-3 פרטים חשובים.</p>
+    </section>
+
+    <!-- כרטיסיות -->
+    <section class="screen" id="screen-cards">
+      <h2 class="screen-title">🃏 כרטיסיות</h2>
+      <div class="progress"><div class="progress-bar" id="cardsBar"></div></div>
+      <p class="muted center" id="cardsInfo"></p>
+      <div class="flip-wrap" id="flipWrap">
+        <div class="flip-card" id="flipCard" tabindex="0" role="button" aria-label="לחצו כדי להפוך">
+          <div class="face front"><span class="fc-emoji" id="fcEmoji"></span><span class="fc-name" id="fcName"></span><span class="fc-hint">לחצו כדי להפוך 🔄</span></div>
+          <div class="face back"><span class="fc-name small" id="fcName2"></span><ul class="fc-points" id="fcPoints"></ul></div>
+        </div>
+      </div>
+      <div class="btn-row" id="cardsBtns">
+        <button class="btn btn-bad" id="dontKnow">😅 לא ידעתי</button>
+        <button class="btn btn-good" id="know">😎 ידעתי</button>
+      </div>
+      <div class="done-box hidden" id="cardsDone">
+        <div class="big-emoji">🏆</div>
+        <h3>עברת על כל הכרטיסיות!</h3>
+        <p id="cardsDoneText"></p>
+        <button class="btn btn-primary" id="cardsRestart">עוד סיבוב 🔁</button>
+      </div>
+    </section>
+
+    <!-- חידון -->
+    <section class="screen" id="screen-quiz">
+      <h2 class="screen-title">🧠 חידון אמריקאי</h2>
+      <div class="hud">
+        <div class="pill">⭐ <span id="qScore">0</span></div>
+        <div class="pill streak" id="qStreakPill">🔥 רצף <span id="qStreak">0</span></div>
+        <div class="pill">🏅 שיא <span id="qBest">0</span></div>
+      </div>
+      <div class="progress"><div class="progress-bar" id="quizBar"></div></div>
+      <div class="q-card" id="qCard">
+        <p class="q-count muted" id="qCount"></p>
+        <h3 class="q-text" id="qText"></h3>
+        <div class="options" id="qOptions"></div>
+        <div class="feedback hidden" id="qFeedback"></div>
+        <button class="btn btn-primary hidden full" id="qNext">השאלה הבאה ←</button>
+      </div>
+      <div class="done-box hidden" id="quizDone">
+        <div class="big-emoji" id="quizDoneEmoji">🎉</div>
+        <h3 id="quizDoneTitle"></h3>
+        <p id="quizDoneText"></p>
+        <button class="btn btn-primary" id="quizRestart">שחקו שוב 🔁</button>
+      </div>
+    </section>
+
+    <!-- התאמה -->
+    <section class="screen" id="screen-match">
+      <h2 class="screen-title">⏱️ משחק התאמה</h2>
+      <div class="match-start" id="matchStart">
+        <p>לחצו על מושג ואז על ההגדרה שלו. כל טעות = <b>+3 שניות</b> עונש ⏳</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" data-pairs="5">5 זוגות ⚡</button>
+          <button class="btn btn-purple" data-pairs="10">כל ה-10 🔥</button>
+        </div>
+        <p class="muted center" id="matchBests"></p>
+      </div>
+      <div class="match-game hidden" id="matchGame">
+        <div class="hud">
+          <div class="pill timer">⏱️ <span id="mTime">0.0</span></div>
+          <div class="pill">✅ <span id="mDone">0</span>/<span id="mTotal">0</span></div>
+        </div>
+        <div class="match-grid">
+          <div class="match-col" id="mLeft"></div>
+          <div class="match-col" id="mRight"></div>
+        </div>
+      </div>
+      <div class="done-box hidden" id="matchDone">
+        <div class="big-emoji">⚡</div>
+        <h3 id="matchDoneTitle"></h3>
+        <p id="matchDoneText"></p>
+        <button class="btn btn-primary" id="matchRestart">שוב! 🔁</button>
+      </div>
+    </section>
+
+    <!-- מי אני -->
+    <section class="screen" id="screen-who">
+      <h2 class="screen-title">🕵️ מי אני?</h2>
+      <div class="hud">
+        <div class="pill">⭐ <span id="wScore">0</span></div>
+        <div class="pill">🎯 סיבוב <span id="wRound">1</span>/5</div>
+        <div class="pill">🏅 שיא <span id="wBest">0</span></div>
+      </div>
+      <div class="who-card" id="whoCard">
+        <div class="who-worth" id="whoWorth"></div>
+        <ol class="clues" id="clues"></ol>
+        <button class="btn btn-ghost full" id="moreClue">💡 תנו לי עוד רמז</button>
+        <p class="muted center small-txt">מה המושג?</p>
+        <div class="guess-grid" id="guessGrid"></div>
+        <div class="feedback hidden" id="wFeedback"></div>
+        <button class="btn btn-primary hidden full" id="wNext">הבא ←</button>
+      </div>
+      <div class="done-box hidden" id="whoDone">
+        <div class="big-emoji">🕵️</div>
+        <h3 id="whoDoneTitle"></h3>
+        <p id="whoDoneText"></p>
+        <button class="btn btn-primary" id="whoRestart">שחקו שוב 🔁</button>
+      </div>
+    </section>
+
+    <!-- סימולציית מבחן -->
+    <section class="screen" id="screen-exam">
+      <h2 class="screen-title">📝 סימולציית מבחן</h2>
+      <div id="examPick">
+        <p class="exam-instr">הוגרלו <b>8 מושגים</b>. בחרו <b>5</b> וכתבו על כל אחד 2-3 שורות עם המידע הכי חשוב. בלי להציץ! 🙈</p>
+        <div class="pick-grid" id="pickGrid"></div>
+        <p class="center pick-count" id="pickCount">נבחרו 0/5</p>
+        <button class="btn btn-primary full" id="startWriting" disabled>מתחילים לכתוב ✍️</button>
+        <button class="btn btn-ghost full" id="reroll">🎲 הגרלה חדשה</button>
+      </div>
+      <div class="hidden" id="examWrite">
+        <div id="answersBox"></div>
+        <button class="btn btn-primary full" id="submitExam">הגשה ובדיקה עצמית ✅</button>
+      </div>
+      <div class="hidden" id="examReview">
+        <p class="exam-instr">עכשיו בדקו את עצמכם: סמנו ✔️ כל נקודת מפתח שכתבתם.</p>
+        <div id="reviewBox"></div>
+        <div class="exam-score" id="examScore"></div>
+        <button class="btn btn-primary full" id="examAgain">מבחן חדש 🎲</button>
+      </div>
+    </section>
+
+    <!-- סיכום -->
+    <section class="screen" id="screen-summary">
+      <h2 class="screen-title">📚 סיכום מהיר</h2>
+      <p class="muted center">כל 10 המושגים. ⭐ הנקודות ברשימה = מה שכדאי לכתוב במבחן.</p>
+      <div id="summaryList"></div>
+    </section>
+  </main>
+
+  <footer class="foot">נבנה באהבה להכנה למבחן · בהצלחה! 🍀</footer>
+
+  <div class="toast hidden" id="toast"></div>
+  <div class="fx-layer" id="fx" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
