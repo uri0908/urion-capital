@@ -234,12 +234,26 @@
       "notes": [
         "בוצע: BUY 1 מנות GEN ב-30.0600 USD"
       ]
+    },
+    {
+      "at": "2026-12-04T21:37:31Z",
+      "ny": "2026-12-04 16:37 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "open",
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-04: שווי 100,302.24$ (-2.53%)"
+      ]
     }
   ],
   "errors": [],
-  "last_close_date": "2026-12-03",
-  "last_close_run": "2026-12-03T21:10:25Z",
-  "last_run": "2026-12-03T21:10:25Z",
-  "last_open_date": "2026-12-03",
-  "last_open_run": "2026-12-03T16:03:29Z"
+  "last_close_date": "2026-12-04",
+  "last_close_run": "2026-12-04T21:37:31Z",
+  "last_run": "2026-12-04T21:37:31Z",
+  "last_open_date": "2026-12-04",
+  "last_open_run": "2026-12-04T21:37:31Z"
 }

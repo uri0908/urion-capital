@@ -105,6 +105,29 @@
       "recorded_at": "2026-12-04T16:17:07Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 03.12.2026",
       "note": "עודכן 4.12.2026: סייבר – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11 (הוראת אורי)"
+    },
+    {
+      "date": "2026-12-04",
+      "value": 100302.24,
+      "cash": 31000.0,
+      "invested": 69302.24,
+      "daily_change_usd": -2600.85,
+      "daily_change_pct": -2.527,
+      "total_return_pct": 0.302,
+      "stop_risk_usd": 8883.94,
+      "stop_risk_pct": 8.857,
+      "stop_breached": [
+        "NVDA"
+      ],
+      "bench": {
+        "SPX": 7297.0698,
+        "NDX": 26895.3867,
+        "DJI": 50760.7891,
+        "RSP": 219.78,
+        "BTC": 48327.6094
+      },
+      "recorded_at": "2026-12-04T21:37:31Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 04.12.2026"
     }
   ]
 }
