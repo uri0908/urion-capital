@@ -803,25 +803,25 @@
       "backdated": "נרשם בדיעבד ב-4.12"
     },
     {
-      "id": "T-20261130-RBRK-BUY",
-      "order_id": "O-20261204-RBRK-BUY",
+      "id": "T-20261130-GEN-BUY",
+      "order_id": "O-20261204-GEN-BUY",
       "date": "2026-11-30",
-      "ticker": "RBRK",
-      "company": "Rubrik",
+      "ticker": "GEN",
+      "company": "Gen Digital",
       "sector": "סייבר",
       "action": "BUY",
       "portions": 1,
-      "price": 115.94,
+      "price": 30.06,
       "currency": "USD",
       "fx_to_usd": 1.0,
-      "price_usd": 115.94,
+      "price_usd": 30.06,
       "price_source": "Yahoo Finance (yfinance) – מחיר פתיחה 30.11.2026",
       "approved_at": "2026-11-29T12:00:00Z",
-      "approval": "אורי (4.12.2026): \"אבל כאילו בתימחורים שהיו ב-30\" – סקטור 7 לפי ההמלצה, בשער הפתיחה של 30.11.2026",
-      "executed_at": "2026-12-04T15:33:56Z",
+      "approval": "אורי (4.12.2026): \"כן, להחליף\" – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11.2026",
+      "executed_at": "2026-12-04T16:17:07Z",
       "amount_usd": 1000.0,
-      "shares": 8.625151,
-      "backdated": "נרשם בדיעבד ב-4.12"
+      "shares": 33.2668,
+      "backdated": "נרשם בדיעבד ב-4.12 (במקום Rubrik)"
     }
   ]
 }

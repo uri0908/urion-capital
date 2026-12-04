@@ -850,7 +850,7 @@
     },
     {
       "id": "O-20261204-RBRK-BUY",
-      "status": "executed",
+      "status": "replaced",
       "created_at": "2026-11-29T12:00:00Z",
       "approval": "אורי (4.12.2026): \"אבל כאילו בתימחורים שהיו ב-30\" – סקטור 7 לפי ההמלצה, בשער הפתיחה של 30.11.2026",
       "action": "BUY",
@@ -867,7 +867,29 @@
       "execution": "מחיר הפתיחה של יום המסחר הבא",
       "backdated": "נרשם בדיעבד ב-4.12 (הוראת אורי): קנייה בשער הפתיחה של 30.11.2026, כמו סקטורים 1–6",
       "executed_trade": "T-20261130-RBRK-BUY",
-      "executed_at": "2026-12-04T15:33:56Z"
+      "executed_at": "2026-12-04T15:33:56Z",
+      "replaced_note": "אורי (4.12.2026): \"כן, להחליף\" – Rubrik הוחלפה ב-Gen Digital אחרי בחינה מחדש לפי תמחור 30.11; הקנייה נמחקה מהרישום בדיעבד"
+    },
+    {
+      "id": "O-20261204-GEN-BUY",
+      "status": "executed",
+      "created_at": "2026-11-29T12:00:00Z",
+      "approval": "אורי (4.12.2026): \"כן, להחליף\" – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11.2026",
+      "action": "BUY",
+      "ticker": "GEN",
+      "portions": 1,
+      "amount_usd": 1000,
+      "company": "Gen Digital",
+      "sector": "סייבר",
+      "thesis_horizon": "שנה-שנתיים",
+      "stop": 27.5,
+      "market_cap_class": "גדולה",
+      "moves_with": [],
+      "report": "",
+      "execution": "מחיר הפתיחה של יום המסחר הבא",
+      "backdated": "נרשם בדיעבד ב-4.12 (הוראת אורי): Gen Digital במקום Rubrik, בשער הפתיחה של 30.11.2026",
+      "executed_trade": "T-20261130-GEN-BUY",
+      "executed_at": "2026-12-04T16:17:07Z"
     }
   ],
   "cancelled": []

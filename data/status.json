@@ -220,6 +220,20 @@
         "בוצע: BUY 1 מנות CLBT ב-12.1800 USD",
         "בוצע: BUY 1 מנות RBRK ב-115.9400 USD"
       ]
+    },
+    {
+      "at": "2026-12-04T16:17:07Z",
+      "ny": "2026-12-04 11:17 ET",
+      "mode": "manual-backfill",
+      "force": true,
+      "did": [
+        "replace RBRK→GEN (open 30.11)",
+        "revalue 30.11–2026-12-03"
+      ],
+      "ok": true,
+      "notes": [
+        "בוצע: BUY 1 מנות GEN ב-30.0600 USD"
+      ]
     }
   ],
   "errors": [],
