@@ -20,12 +20,12 @@
     },
     {
       "date": "2026-11-30",
-      "value": 100598.68,
-      "cash": 31000.0,
-      "invested": 69598.68,
-      "daily_change_usd": 598.68,
-      "daily_change_pct": 0.599,
-      "total_return_pct": 0.599,
+      "value": 100732.95,
+      "cash": 15000.0,
+      "invested": 85732.95,
+      "daily_change_usd": 732.95,
+      "daily_change_pct": 0.733,
+      "total_return_pct": 0.733,
       "bench": {
         "SPX": 7344.73,
         "NDX": 27065.4316,
@@ -33,23 +33,23 @@
         "RSP": 217.7,
         "BTC": 59959.4844
       },
-      "recorded_at": "2026-12-04T16:17:07Z",
+      "recorded_at": "2026-12-06T12:32:38Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 30.11.2026",
-      "note": "עודכן 4.12.2026: סייבר – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11 (הוראת אורי)",
-      "stop_risk_usd": 9160.01,
-      "stop_risk_pct": 9.105,
+      "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)",
+      "stop_risk_usd": 11154.19,
+      "stop_risk_pct": 11.073,
       "stop_breached": []
     },
     {
       "date": "2026-12-01",
-      "value": 102475.9,
-      "cash": 31000.0,
-      "invested": 71475.9,
-      "daily_change_usd": 1877.22,
-      "daily_change_pct": 1.866,
-      "total_return_pct": 2.476,
-      "stop_risk_usd": 11027.44,
-      "stop_risk_pct": 10.761,
+      "value": 102911.63,
+      "cash": 15000.0,
+      "invested": 87911.63,
+      "daily_change_usd": 2178.68,
+      "daily_change_pct": 2.163,
+      "total_return_pct": 2.912,
+      "stop_risk_usd": 13323.11,
+      "stop_risk_pct": 12.946,
       "stop_breached": [],
       "bench": {
         "SPX": 7404.2002,
@@ -58,20 +58,20 @@
         "RSP": 218.59,
         "BTC": 60260.4414
       },
-      "recorded_at": "2026-12-04T16:17:07Z",
+      "recorded_at": "2026-12-06T12:32:38Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 01.12.2026",
-      "note": "עודכן 4.12.2026: סייבר – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11 (הוראת אורי)"
+      "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)"
     },
     {
       "date": "2026-12-02",
-      "value": 101826.57,
-      "cash": 31000.0,
-      "invested": 70826.57,
-      "daily_change_usd": -649.33,
-      "daily_change_pct": -0.634,
-      "total_return_pct": 1.827,
-      "stop_risk_usd": 10399.02,
-      "stop_risk_pct": 10.212,
+      "value": 102255.94,
+      "cash": 15000.0,
+      "invested": 87255.94,
+      "daily_change_usd": -655.69,
+      "daily_change_pct": -0.637,
+      "total_return_pct": 2.256,
+      "stop_risk_usd": 12688.36,
+      "stop_risk_pct": 12.408,
       "stop_breached": [],
       "bench": {
         "SPX": 7401.2598,
@@ -80,20 +80,20 @@
         "RSP": 219.62,
         "BTC": 58867.9922
       },
-      "recorded_at": "2026-12-04T16:17:07Z",
+      "recorded_at": "2026-12-06T12:32:38Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 02.12.2026",
-      "note": "עודכן 4.12.2026: סייבר – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11 (הוראת אורי)"
+      "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)"
     },
     {
       "date": "2026-12-03",
-      "value": 102903.09,
-      "cash": 31000.0,
-      "invested": 71903.09,
-      "daily_change_usd": 1076.52,
-      "daily_change_pct": 1.057,
-      "total_return_pct": 2.903,
-      "stop_risk_usd": 11475.42,
-      "stop_risk_pct": 11.152,
+      "value": 103383.62,
+      "cash": 15000.0,
+      "invested": 88383.62,
+      "daily_change_usd": 1127.68,
+      "daily_change_pct": 1.103,
+      "total_return_pct": 3.384,
+      "stop_risk_usd": 13815.89,
+      "stop_risk_pct": 13.364,
       "stop_breached": [],
       "bench": {
         "SPX": 7405.98,
@@ -102,20 +102,20 @@
         "RSP": 219.94,
         "BTC": 51978.1211
       },
-      "recorded_at": "2026-12-04T16:17:07Z",
+      "recorded_at": "2026-12-06T12:32:38Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 03.12.2026",
-      "note": "עודכן 4.12.2026: סייבר – Gen Digital במקום Rubrik, בשער הפתיחה של 30.11 (הוראת אורי)"
+      "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)"
     },
     {
       "date": "2026-12-04",
-      "value": 100302.24,
-      "cash": 31000.0,
-      "invested": 69302.24,
-      "daily_change_usd": -2600.85,
-      "daily_change_pct": -2.527,
-      "total_return_pct": 0.302,
-      "stop_risk_usd": 8883.94,
-      "stop_risk_pct": 8.857,
+      "value": 99975.57,
+      "cash": 15000.0,
+      "invested": 84975.57,
+      "daily_change_usd": -3408.05,
+      "daily_change_pct": -3.297,
+      "total_return_pct": -0.024,
+      "stop_risk_usd": 10414.86,
+      "stop_risk_pct": 10.417,
       "stop_breached": [
         "NVDA"
       ],
@@ -126,8 +126,9 @@
         "RSP": 219.78,
         "BTC": 48327.6094
       },
-      "recorded_at": "2026-12-04T21:37:31Z",
-      "source": "Yahoo Finance (yfinance) – מחירי סגירה 04.12.2026"
+      "recorded_at": "2026-12-06T12:32:38Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 04.12.2026",
+      "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)"
     }
   ]
 }
