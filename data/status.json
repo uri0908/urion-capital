@@ -269,12 +269,26 @@
         "בוצע: BUY 1 מנות PONY ב-3.5500 USD",
         "בוצע: BUY 1 מנות HTFL ב-48.2400 USD"
       ]
+    },
+    {
+      "at": "2026-12-08T03:09:54Z",
+      "ny": "2026-12-07 22:09 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "open",
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-07: שווי 97,768.34$ (-2.21%)"
+      ]
     }
   ],
   "errors": [],
-  "last_close_date": "2026-12-04",
-  "last_close_run": "2026-12-04T21:37:31Z",
-  "last_run": "2026-12-04T21:37:31Z",
-  "last_open_date": "2026-12-04",
-  "last_open_run": "2026-12-04T21:37:31Z"
+  "last_close_date": "2026-12-07",
+  "last_close_run": "2026-12-08T03:09:54Z",
+  "last_run": "2026-12-08T03:09:54Z",
+  "last_open_date": "2026-12-07",
+  "last_open_run": "2026-12-08T03:09:54Z"
 }

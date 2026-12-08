@@ -129,6 +129,30 @@
       "recorded_at": "2026-12-06T12:32:38Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 04.12.2026",
       "note": "עודכן 6.12.2026: 55 קניות (סקטורים 1–11 + קרנות סל) בשער הפתיחה של 30.11 (הוראת אורי)"
+    },
+    {
+      "date": "2026-12-07",
+      "value": 97768.34,
+      "cash": 15000.0,
+      "invested": 82768.34,
+      "daily_change_usd": -2207.23,
+      "daily_change_pct": -2.208,
+      "total_return_pct": -2.232,
+      "stop_risk_usd": 8342.96,
+      "stop_risk_pct": 8.533,
+      "stop_breached": [
+        "NVDA",
+        "ORCL"
+      ],
+      "bench": {
+        "SPX": 7222.54,
+        "NDX": 26454.1836,
+        "DJI": 50420.6094,
+        "RSP": 217.78,
+        "BTC": 46408.9492
+      },
+      "recorded_at": "2026-12-08T03:09:54Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 07.12.2026"
     }
   ]
 }
