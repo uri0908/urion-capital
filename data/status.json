@@ -308,12 +308,25 @@
       ],
       "ok": true,
       "notes": []
+    },
+    {
+      "at": "2026-12-10T04:31:59Z",
+      "ny": "2026-12-09 23:31 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-09: שווי 99,459.16$ (+0.57%)"
+      ]
     }
   ],
   "errors": [],
-  "last_close_date": "2026-12-08",
-  "last_close_run": "2026-12-09T00:18:12Z",
-  "last_run": "2026-12-09T16:51:40Z",
+  "last_close_date": "2026-12-09",
+  "last_close_run": "2026-12-10T04:31:59Z",
+  "last_run": "2026-12-10T04:31:59Z",
   "last_open_date": "2026-12-09",
   "last_open_run": "2026-12-09T16:51:40Z"
 }
