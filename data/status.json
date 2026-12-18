@@ -445,12 +445,23 @@
       "notes": [
         "סגירה 2026-12-17: שווי 102,119.11$ (+4.23%)"
       ]
+    },
+    {
+      "at": "2026-12-18T18:21:33Z",
+      "ny": "2026-12-18 13:21 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "open"
+      ],
+      "ok": true,
+      "notes": []
     }
   ],
   "errors": [],
   "last_close_date": "2026-12-17",
   "last_close_run": "2026-12-17T23:27:17Z",
-  "last_run": "2026-12-17T23:27:17Z",
-  "last_open_date": "2026-12-17",
-  "last_open_run": "2026-12-17T18:37:13Z"
+  "last_run": "2026-12-18T18:21:33Z",
+  "last_open_date": "2026-12-18",
+  "last_open_run": "2026-12-18T18:21:33Z"
 }
