@@ -495,6 +495,19 @@
       ],
       "ok": true,
       "notes": []
+    },
+    {
+      "at": "2026-12-22T21:41:49Z",
+      "ny": "2026-12-22 16:41 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-22: שווי 101,843.93$ (-2.30%)"
+      ]
     }
   ],
   "errors": [
@@ -503,9 +516,9 @@
       "msg": "M2: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL"
     }
   ],
-  "last_close_date": "2026-12-21",
-  "last_close_run": "2026-12-21T21:50:07Z",
-  "last_run": "2026-12-22T20:00:13Z",
+  "last_close_date": "2026-12-22",
+  "last_close_run": "2026-12-22T21:41:49Z",
+  "last_run": "2026-12-22T21:41:49Z",
   "last_open_date": "2026-12-22",
   "last_open_run": "2026-12-22T20:00:13Z"
 }
