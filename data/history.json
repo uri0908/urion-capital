@@ -514,6 +514,30 @@
       },
       "recorded_at": "2026-12-28T23:30:02Z",
       "source": "Yahoo Finance (yfinance) – מחירי סגירה 28.12.2026"
+    },
+    {
+      "date": "2026-12-29",
+      "value": 101730.23,
+      "cash": 15000.0,
+      "invested": 86730.23,
+      "daily_change_usd": -584.46,
+      "daily_change_pct": -0.571,
+      "total_return_pct": 1.73,
+      "stop_risk_usd": 12275.67,
+      "stop_risk_pct": 12.067,
+      "stop_breached": [
+        "CRDO",
+        "PONY"
+      ],
+      "bench": {
+        "SPX": 7393.3999,
+        "NDX": 27755.7695,
+        "DJI": 50455.9414,
+        "RSP": 217.38,
+        "BTC": 47964.5898
+      },
+      "recorded_at": "2026-12-29T21:28:00Z",
+      "source": "Yahoo Finance (yfinance) – מחירי סגירה 29.12.2026"
     }
   ]
 }

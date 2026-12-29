@@ -1,27 +1,6 @@
 {
   "runs": [
     {
-      "at": "2026-12-01T16:55:18Z",
-      "ny": "2026-12-01 11:55 ET",
-      "mode": "manual-backfill",
-      "force": true,
-      "did": [
-        "open 30.11",
-        "revalue 30.11"
-      ],
-      "ok": true,
-      "notes": [
-        "בוצע: BUY 3 מנות TSM ב-366.0000 USD",
-        "בוצע: BUY 2 מנות NVDA ב-147.3200 USD",
-        "בוצע: BUY 2 מנות AVGO ב-323.0300 USD",
-        "בוצע: BUY 2 מנות CRDO ב-119.4800 USD",
-        "בוצע: BUY 1 מנות ALAB ב-213.8000 USD",
-        "בוצע: BUY 1 מנות 2454.TW ב-3880.0000 TWD",
-        "בוצע: BUY 1 מנות AMD ב-434.2900 USD",
-        "בוצע: BUY 1 מנות 000660.KS ב-1165000.0000 KRW"
-      ]
-    },
-    {
       "at": "2026-12-01T18:23:45Z",
       "ny": "2026-12-01 13:23 ET",
       "mode": "manual-backfill",
@@ -554,6 +533,19 @@
       ],
       "ok": true,
       "notes": []
+    },
+    {
+      "at": "2026-12-29T21:28:00Z",
+      "ny": "2026-12-29 16:28 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-29: שווי 101,730.23$ (-0.57%)"
+      ]
     }
   ],
   "errors": [
@@ -562,9 +554,9 @@
       "msg": "M2: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL"
     }
   ],
-  "last_close_date": "2026-12-28",
-  "last_close_run": "2026-12-28T23:30:02Z",
-  "last_run": "2026-12-29T20:56:49Z",
+  "last_close_date": "2026-12-29",
+  "last_close_run": "2026-12-29T21:28:00Z",
+  "last_run": "2026-12-29T21:28:00Z",
   "last_open_date": "2026-12-29",
   "last_open_run": "2026-12-29T20:56:49Z"
 }
