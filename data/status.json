@@ -1,24 +1,6 @@
 {
   "runs": [
     {
-      "at": "2026-12-01T20:48:55Z",
-      "ny": "2026-12-01 15:48 ET",
-      "mode": "manual-backfill",
-      "force": true,
-      "did": [
-        "open 30.11",
-        "revalue 30.11"
-      ],
-      "ok": true,
-      "notes": [
-        "בוצע: BUY 2 מנות VRT ב-184.5000 USD",
-        "בוצע: BUY 2 מנות APH ב-76.7700 USD",
-        "בוצע: BUY 1 מנות 2308.TW ב-1180.0000 TWD",
-        "בוצע: BUY 1 מנות FN ב-311.0800 USD",
-        "בוצע: BUY 1 מנות 5803.T ב-2280.0000 JPY"
-      ]
-    },
-    {
       "at": "2026-12-01T21:58:00Z",
       "ny": "2026-12-01 16:58 ET",
       "mode": "close",
@@ -540,6 +522,19 @@
       ],
       "ok": true,
       "notes": []
+    },
+    {
+      "at": "2026-12-31T00:02:59Z",
+      "ny": "2026-12-30 19:02 ET",
+      "mode": "auto",
+      "force": false,
+      "did": [
+        "close"
+      ],
+      "ok": true,
+      "notes": [
+        "סגירה 2026-12-30: שווי 101,250.41$ (-0.47%)"
+      ]
     }
   ],
   "errors": [
@@ -548,9 +543,9 @@
       "msg": "M2: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL"
     }
   ],
-  "last_close_date": "2026-12-29",
-  "last_close_run": "2026-12-29T21:28:00Z",
-  "last_run": "2026-12-30T20:25:43Z",
+  "last_close_date": "2026-12-30",
+  "last_close_run": "2026-12-31T00:02:59Z",
+  "last_run": "2026-12-31T00:02:59Z",
   "last_open_date": "2026-12-30",
   "last_open_run": "2026-12-30T20:25:43Z"
 }
